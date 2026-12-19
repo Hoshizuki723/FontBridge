@@ -7,7 +7,7 @@ on:
         description: '构建渠道'
         type: choice
         required: true
-        default: '正式版'
+        default: '测试版 (Beta)'
         options:
           - '正式版'
           - '测试版 (Beta)'
@@ -15,20 +15,20 @@ on:
         description: '版本号'
         type: string
         required: false
-        default: '2.4.1'
+        default: '2.5.0beta'
       version_code:
         description: '数字版本码'
         type: string
         required: false
-        default: '141'
+        default: '150'
       publish_release:
         description: '同步发布到 GitHub Releases（免登录直下）'
         type: boolean
-        default: true
+        default: false
       prerelease:
         description: '标记为 Pre-release（开发版）'
         type: boolean
-        default: false
+        default: true
       release_notes:
         description: '更新日志'
         type: string
