@@ -7,7 +7,7 @@ on:
         description: '构建渠道'
         type: choice
         required: true
-        default: '测试版 (Beta)'
+        default: '正式版'
         options:
           - '正式版'
           - '测试版 (Beta)'
@@ -28,7 +28,7 @@ on:
       prerelease:
         description: '标记为 Pre-release（开发版）'
         type: boolean
-        default: true
+        default: false
       release_notes:
         description: '更新日志'
         type: string
