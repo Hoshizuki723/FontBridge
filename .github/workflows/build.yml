@@ -1,4 +1,4 @@
-name: Build FontBridge APK
+name: Build FontFlow APK
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
         default: '正式版'
         options:
           - '正式版'
-          - '测试版 (Beta)'
+          - '测试版'
       version_name:
         description: '版本号'
         type: string
@@ -49,16 +49,17 @@ jobs:
           BUILD_TARGET: ${{ inputs.build_target || '正式版' }}
         run: |
           if [ "$BUILD_TARGET" = "测试版 (Beta)" ]; then
-            ZIP_FILE=$(find . -maxdepth 1 -type f -name 'FontBridge*.zip' -iname '*beta*' | sort -V -r | head -n 1)
+            ZIP_FILE=$(find . -maxdepth 1 -type f -name 'FontFlow*.zip' -iname '*beta*' | sort -V -r | head -n 1)
             if [ -z "$ZIP_FILE" ]; then
-              echo "::error::未找到测试版源码包（文件名需包含 beta，例如 FontBridge-beta-source.zip）"
+              echo "::error::未找到测试版源码包（文件名需包含 beta，例如 FontFlow-beta-source.zip）"
               exit 1
             fi
           else
-            ZIP_FILE=$(find . -maxdepth 1 -type f -name 'FontBridge*.zip' ! -iname '*beta*' | sort -V -r | head -n 1)
+            ZIP_FILE=$(find . -maxdepth 1 -type f -name 'FontFlow*.zip' ! -iname '*beta*' | sort -V -r | head -n 1)
           fi
           if [ -n "$ZIP_FILE" ]; then
-            echo "Channel [$BUILD_TARGET] -> Extracting $ZIP_FILE..."
+            echo "Channel [$BUILD_TARGET] -> Cleaning legacy FontBridge paths & extracting $ZIP_FILE..."
+            rm -rf app/src/main/java/io/github/fontbridge app/src/main/cpp/fontbridge_native.cpp
             unzip -o "$ZIP_FILE" -d .
           else
             echo "Channel [$BUILD_TARGET] -> No source zip found, building existing repo files."
@@ -80,10 +81,10 @@ jobs:
                   gradle_txt = f.read()
           if not ver_name:
               m = re.search(r'\?:\s*"([^"]+)"', gradle_txt)
-              ver_name = m.group(1) if m else "2.4.0"
+              ver_name = m.group(1) if m else "2.5.5"
           if not ver_code:
               m = re.search(r'\?:\s*([0-9]+)', gradle_txt)
-              ver_code = m.group(1) if m else "140"
+              ver_code = m.group(1) if m else "155"
           tag = "v" + ver_name.lstrip("vV")
           print(f"Resolved version: {ver_name} ({ver_code}) -> tag {tag}")
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_f:
@@ -197,13 +198,13 @@ jobs:
         run: |
           mkdir -p out
           APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          cp "$APK_PATH" "out/FontBridge-${RESOLVED_TAG}.apk"
+          cp "$APK_PATH" "out/FontFlow-${RESOLVED_TAG}.apk"
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FontBridge-${{ env.RESOLVED_TAG }}-APK
-          path: out/FontBridge-${{ env.RESOLVED_TAG }}.apk
+          name: FontFlow-${{ env.RESOLVED_TAG }}-APK
+          path: out/FontFlow-${{ env.RESOLVED_TAG }}.apk
 
       - name: Publish GitHub Release
         if: github.event_name == 'workflow_dispatch' && inputs.publish_release == true
@@ -221,8 +222,8 @@ jobs:
             PRE_FLAG="--prerelease"
           fi
           gh release delete "$RESOLVED_TAG" --cleanup-tag --yes 2>/dev/null || true
-          gh release create "$RESOLVED_TAG" "out/FontBridge-${RESOLVED_TAG}.apk" \
-            --title "FontBridge $RESOLVED_TAG" \
+          gh release create "$RESOLVED_TAG" "out/FontFlow-${RESOLVED_TAG}.apk" \
+            --title "FontFlow $RESOLVED_TAG" \
             --notes "$RELEASE_NOTES" \
             $PRE_FLAG
 
