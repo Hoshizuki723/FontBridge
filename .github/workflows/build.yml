@@ -48,14 +48,14 @@ jobs:
         env:
           BUILD_TARGET: ${{ inputs.build_target || '正式版' }}
         run: |
-          if [ "$BUILD_TARGET" = "测试版 (Beta)" ]; then
-            ZIP_FILE=$(find . -maxdepth 1 -type f -name 'FontFlow*.zip' -iname '*beta*' | sort -V -r | head -n 1)
+          if [ "$BUILD_TARGET" = "测试版" ] || [ "$BUILD_TARGET" = "测试版 (Beta)" ]; then
+            ZIP_FILE=$(find . -maxdepth 1 -type f -iname 'FontFlow*.zip' -iname '*beta*' | sort -V -r | head -n 1)
             if [ -z "$ZIP_FILE" ]; then
               echo "::error::未找到测试版源码包（文件名需包含 beta，例如 FontFlow-beta-source.zip）"
               exit 1
             fi
           else
-            ZIP_FILE=$(find . -maxdepth 1 -type f -name 'FontFlow*.zip' ! -iname '*beta*' | sort -V -r | head -n 1)
+            ZIP_FILE=$(find . -maxdepth 1 -type f -iname 'FontFlow*.zip' ! -iname '*beta*' | sort -V -r | head -n 1)
           fi
           if [ -n "$ZIP_FILE" ]; then
             echo "Channel [$BUILD_TARGET] -> Cleaning legacy FontBridge paths & extracting $ZIP_FILE..."
@@ -218,7 +218,7 @@ jobs:
           if [ "$INPUT_PRERELEASE" = "true" ]; then
             PRE_FLAG="--prerelease"
           fi
-          if [ "$BUILD_TARGET" = "测试版 (Beta)" ]; then
+          if [ "$BUILD_TARGET" = "测试版" ] || [ "$BUILD_TARGET" = "测试版 (Beta)" ]; then
             PRE_FLAG="--prerelease"
           fi
           gh release delete "$RESOLVED_TAG" --cleanup-tag --yes 2>/dev/null || true
