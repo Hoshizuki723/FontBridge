@@ -15,7 +15,7 @@ on:
         description: '版本号'
         type: string
         required: false
-        default: '2.5.8beta13'
+        default: '2.5.8beta14'
       version_code:
         description: '数字版本码'
         type: string
