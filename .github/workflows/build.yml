@@ -15,7 +15,7 @@ on:
         description: '版本号'
         type: string
         required: false
-        default: '2.6.0Prerelease1'
+        default: '2.6.0Prerelease2'
       version_code:
         description: '数字版本码'
         type: string
