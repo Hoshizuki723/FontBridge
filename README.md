@@ -26,7 +26,7 @@
 
 **FontFlow** 是一款面向现代 Android（API 29+）的轻量级全能字体工具套件。它最初用于解决海外与应用内置字库无视系统全局字体及可变字重的问题；如今已演进为集 **LSPosed 分应用五槽换字引擎**（含可选 Native / WebView 强制模式）、**内置字体测试** 与 **纯 Kotlin 16 大离线字体修改工具** 于一体的完整方案，并支持免 Root **「工具模式」** 独立运行。
 
-整套 OpenType / TrueType、可变字体（`gvar` / `avar` / `HVAR`）、CFF1/CFF2 与 WOFF/WOFF2 编解码及并行几何修改引擎均由纯 Kotlin 本地手写；同时内置可选的 16 KB 页对齐轻量 Native 重定向组件用于按需接管 Flutter / XWeb / 小程序 / 内置网页，R8 压缩后安装包依然控制在 **~3 MB**。
+整套 OpenType / TrueType、可变字体（`gvar` / `avar` / `HVAR`）、CFF1/CFF2 与 WOFF/WOFF2 编解码及并行几何修改引擎均由纯 Kotlin 本地手写；同时内置可选的 16 KB 页对齐轻量 Native 重定向组件用于按需接管 Flutter / XWeb / 小程序 / 内置网页，R8 压缩后安装包依然控制在 **~6 MB**。
 
 <!--
 ## 📸 界面预览
