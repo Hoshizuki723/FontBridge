@@ -15,16 +15,16 @@ on:
         description: '版本号'
         type: string
         required: false
-        default: '2.6.2'
+        default: '2.6.5'
       version_code:
         description: '数字版本码'
         type: string
         required: false
-        default: '162'
+        default: '165'
       publish_release:
         description: '同步发布到 GitHub Releases（免登录直下）'
         type: boolean
-        default: true
+        default: false
       prerelease:
         description: '标记为 Pre-release（开发版）'
         type: boolean
