@@ -7,13 +7,13 @@
     <a href="https://github.com/Hoshizuki723/FontFlow/releases"><img src="https://img.shields.io/github/v/release/Hoshizuki723/FontFlow?include_prereleases&style=flat-square&color=4442D6" alt="Release" /></a>
     <img src="https://img.shields.io/badge/Android-API%2029%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 29+" />
     <img src="https://img.shields.io/badge/LSPosed-Compatible-6366F1?style=flat-square" alt="LSPosed" />
-    <img src="https://img.shields.io/badge/APK-~3%20MB%20%7C%2016%20KB%20Aligned-0EA5E9?style=flat-square" alt="Size" />
+    <img src="https://img.shields.io/badge/APK-~5.8%20MB%20%7C%2016%20KB%20Aligned-0EA5E9?style=flat-square" alt="Size" />
     <img src="https://img.shields.io/badge/Kotlin-Pure%20OpenType%20Engine-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
   </p>
 
   <p>
     <a href="#-核心特性">核心特性</a> •
-    <a href="#-离线字体修改16-大工具">字体修改</a> •
+    <a href="#-离线字体修改17-大工具">字体修改</a> •
     <a href="#-快速上手">快速上手</a> •
     <a href="#-常见问题">常见问题</a> •
     <a href="ABOUT.md">关于项目</a>
@@ -24,9 +24,9 @@
 
 ## ✨ 简介
 
-**FontFlow** 是一款面向现代 Android（API 29+）的轻量级全能字体工具套件。它最初用于解决海外与应用内置字库无视系统全局字体及可变字重的问题；如今已演进为集 **LSPosed 分应用五槽换字引擎**（含可选 Native / WebView 强制模式）、**内置字体测试** 与 **纯 Kotlin 16 大离线字体修改工具** 于一体的完整方案，并支持免 Root **「工具模式」** 独立运行。
+**FontFlow** 是一款面向现代 Android（API 29+）的轻量级全能字体工具套件。它最初用于解决海外与应用内置字库无视系统全局字体及可变字重的问题；如今已演进为集 **LSPosed 分应用五槽换字引擎**（含可选 Native / WebView 强制模式）、**内置字体测试** 与 **纯 Kotlin 17 大离线字体修改工具** 于一体的完整方案，并支持免 Root **「工具模式」** 独立运行。
 
-整套 OpenType / TrueType、可变字体（`gvar` / `avar` / `HVAR`）、CFF1/CFF2 与 WOFF/WOFF2 编解码及并行几何修改引擎均由纯 Kotlin 本地手写；同时内置可选的 16 KB 页对齐轻量 Native 重定向组件用于按需接管 Flutter / XWeb / 小程序 / 内置网页，R8 压缩后安装包依然控制在 **~6 MB**。
+整套 OpenType / TrueType、可变字体（`gvar` / `avar` / `HVAR`）、CFF1/CFF2 与 WOFF/WOFF2 编解码及并行几何修改引擎均由纯 Kotlin 本地手写；同时内置可选的 16 KB 页对齐轻量 Native 重定向组件用于按需接管 Flutter / XWeb / 小程序 / 内置网页，R8 压缩后安装包依然控制在 **~5.8 MB**。
 
 <!--
 ## 📸 界面预览
@@ -38,7 +38,7 @@
       <td align="center"><img src="screenshots/home.png" width="200" alt="主页概览" /><br /><sub>主页自检与字体预览</sub></td>
       <td align="center"><img src="screenshots/apps.png" width="200" alt="应用配置" /><br /><sub>单应用五槽配置与特性</sub></td>
       <td align="center"><img src="screenshots/lab.png" width="200" alt="字体测试" /><br /><sub>内置字体测试与 92 语种验收</sub></td>
-      <td align="center"><img src="screenshots/studio.png" width="200" alt="字体修改" /><br /><sub>16 大离线字体修改工具</sub></td>
+      <td align="center"><img src="screenshots/studio.png" width="200" alt="字体修改" /><br /><sub>17 大离线字体修改工具</sub></td>
     </tr>
   </table>
 </div>
@@ -70,23 +70,23 @@
 
 ### 3. 字体库、作用域联动与高效管理
 - **全格式导入、补字素材归类与多格式导出**：支持直接导入 `.ttf` / `.otf` / `.ttc` / `.otc` / `.woff` / `.woff2`，以及小米 `.mtz` / 华为 `.hwt` / `.zip` 主题包自动提取字库；支持将辅助字库归入「补字素材」折叠管理；支持一键直存 `/Download/FontFlow/` 导出原格式、转码 `.ttf` / `.otf` 或打包小米 `.mtz` / 华为荣耀 `.hwt` 字体包。
-- **OpenType 详情、全库字形网格与样张海报**：展示家族名、轮廓格式、UPM / 字形数、`cmap` 字符数、表数量及等宽分格的 `hhea` / `OS/2 Typo` 垂直度量；支持全库查字、码位直查、**字形网格浏览器**（超宽 PUA 字标自适应防裁切、批量跨库移植与直跳单字修改）、反向查看引用应用一键迁移，以及生成深空暗色 / 素纸亮色高清 **「字体样张海报」** 保存至相册。
+- **OpenType 详情、全库字形网格与样张海报**：展示家族名、轮廓格式、UPM / 字形数、`cmap` 字符数、表数量、**SFNT 各表体积占比分析**及等宽分格的 `hhea` / `OS/2 Typo` 垂直度量；支持全库查字、码位直查、**字形网格浏览器**（超宽 PUA 字标自适应防裁切、批量跨库移植与直跳单字修改）、反向查看引用应用一键迁移，以及生成深空暗色 / 素纸亮色高清 **「字体样张海报」** 保存至相册。
 - **完整模式 / 免 Root 工具模式双形态**：无 Root 设备可在「设置 → 工作模式」切换为免 Root 工具模式，隐藏换字与权限检测，直达字体库、字体修改与字体测试。
 - **作用域缓存联动 & 高定制双主题外观**：自动读取并缓存 LSPosed 作用域（冷启动无闪烁跳动），支持全页面下拉刷新、一键接管推荐应用、批量多选与长按快捷菜单；提供 Material / Miuix 双风格、9 套 Material 3 调色板与 2021/2025 色彩规范、自定义 HSV 拾色盘、AMOLED 纯黑、80%–110% 界面缩放防截断、独立模糊 / 悬浮底栏 / 官方 Kyant0 Backdrop 液态玻璃开关、8 套自适应矢量图标切换、隐藏桌面图标、双视图日志诊断（拦截日志 / 崩溃堆栈）与 `v3` 格式 `.zip`/`.json` 备份还原。
 
 ---
 
-## 🔧 离线字体修改（16 大工具）
+## 🔧 离线字体修改（17 大工具）
 
-内置纯 Kotlin 手写的 SFNT 容器、OpenType `gvar` / `avar` / `HVAR`、CFF1/CFF2 与 WOFF/WOFF2 编解码引擎，核心轮廓计算全线支持多核并行加速，覆盖 **16 大离线工具**并配有实时矢量/排版预览、置顶预览与双指缩放对比弹窗：
+内置纯 Kotlin 手写的 SFNT 容器、OpenType `gvar` / `avar` / `HVAR`、CFF1/CFF2 与 WOFF/WOFF2 编解码引擎，核心轮廓计算全线支持多核并行加速，覆盖 **17 大离线工具**并配有实时矢量/排版预览、置顶预览与双指缩放对比弹窗：
 
 | 工具名称 | 核心能力 |
 | :--- | :--- |
 | **字体信息** | 支持原位改文件名（自动联动更新已绑定应用规则）与完整 OpenType `name` 表 **ID 0–17 元数据**编辑（静态 / VF / OTF 通吃）。 |
-| **无损精修** | UPM 无损缩放（80%–120%）、全局字距（`hmtx`）、垂直基线与行高（`hhea` / `OS/2`）、VF 默认字重轴（`fvar`）、`OS/2` 标称字重及单字库内英数独立缩放与基线微调，100% 保留可变轴。 |
-| **VF 拆分/合成** | 三合一可变字体引擎：① **VF 拆分单字重**（解析 `fvar / avar / gvar` 精准冻结输出静态 `.ttf`）；② **静态合成 VF**（低 UPM 自动 2× 升频、按目标墨量自动换算双端、支持自定义默认字重）；③ **多静态直拼 VF**（同拓扑多静态母版一键合成真可变字体）。 |
+| **无损精修** | UPM 无损缩放（80%–120%）、全局字距（`hmtx`）、垂直基线与行高（`hhea` / `OS/2`）、**一键全项对齐参考字体**、VF 默认字重轴（`fvar`）、`OS/2` 标称字重及单字库内英数独立缩放与基线微调，100% 保留可变轴。 |
+| **VF 拆分/合成** | 四合一可变字体引擎：① **VF 拆分与批量提取**（解析 `fvar / avar / gvar` 精准冻结单档或多线程一键批量拆出多档静态 `.ttf`）；② **VF 轴范围调整**（收窄过细/过粗区间与迁移默认字重锚点，100% 保留真 VF）；③ **静态合成 VF**（低 UPM 自动 2× 升频、按目标墨量自动换算双端、支持全语种上下标同源重绘）；④ **多静态直拼 VF**（同拓扑多静态母版一键合成真可变字体）。 |
 | **VF 手感曲线** | 无损读写 `avar` 轴映射表，提供苹方手感、早粗、柔和细端、线性恢复与自定义 5 点曲线调节，三端统一 `1.45:1` 比例与全主题高对比网格。 |
-| **静态加粗减细** | 搭载 **智能笔宽（Smart Width）** 与 **经典等距** 双引擎，支持 X/Y 分轴外扩/收缩、按目标墨量自动定标、密集汉字防粘连、连笔圆环对称保护、退化微结与埋藏桥接防畸变、轮廓质检（QA）与异常字形一键回退。 |
+| **静态加粗减细** | 搭载 **智能笔宽（Smart Width）** 与 **经典等距（2.5.0 原生内核）** 双引擎，支持 X/Y 分轴外扩/收缩、按目标墨量自动定标、全语种上下标同源重绘、独立「减细自交消菱形」与「高密粘连笔画自动解耦」开关、对称兄弟孔中线夹紧与厚岛定向瘦身、水滴标点保护与轮廓质检（QA）。 |
 | **真斜体生成** | 自定义倾斜角度与纵向视觉压缩补偿，支持仅处理拉丁字符或全库倾斜，完整支持保 VF 联动并自动写入斜体元数据标志。 |
 | **黑体改圆** | 独立调节外角圆角半径与内角柔化比例，内置几何符号与标点保护，一键将硬朗黑体柔化为圆体风格。 |
 | **双字库合并** | 自由勾选汉字、拉丁、数字、标点、假名、符号、世界多语种与韩文等分类进行脱钩合并，自带视觉缩放/基线自动对齐与参考线预览，100% 保主字库 VF 轴。 |
@@ -94,17 +94,18 @@
 | **单字修改** | 支持同字库自取或跨字库借字（内置「倒置 `1 → l`」「下伸字母收尾」等快捷预设），支持旋转/镜像、独立 X/Y 缩放、三档垂直锚点、批处理队列与 **`COLR/CPAL` 单字自定义上色**，保 VF 联动。 |
 | **字体修正** | 支持中文全角标点居中、清除标点挤压特性（`palt`/`chws`）、数字/符号等宽修正，以及 **从本字库母版同源重建全套上下标**（涵盖英数 / 希腊 / 俄文 / `™` / `℠` / `ª` / `º`，支持静态与保 VF）。 |
 | **字符提取** | 按语种与字符块精准裁剪轻量字库，带实时高亮保留预览，完整支持保 VF 裁剪。 |
-| **格式互转** | 纯 Kotlin 本地离线全双向互转：静态 `OTF (CFF1) ↔ TTF`、可变 `CFF2 OTF ↔ TTF VF`、`WOFF / WOFF2 ↔ TTF / OTF`，以及 `.ttc` / `.otc` 字库集合子字体提取与多字库打包。 |
-| **无损瘦身** | 按需清理 `DSIG`、`hdmx`、`LTSH`、`VDMX` 等冗余历史表、旧版 TrueType Hinting 字节码与未映射孤立字形，显著减小字库体积。 |
+| **无损瘦身** | 内置 SFNT 表体积占比分析，按需并行清理 `DSIG`、`hdmx`、`LTSH`、`VDMX` 等冗余历史表、旧版 TrueType Hinting 字节码与未映射孤立字形，显著减小字库体积。 |
+| **体检修复** | 逐表体检 SFNT 文件头、偏移越界、校验和、核心表缺失、PostScript 名称、`OS/2` 字重位、空格字形（`U+0020`）、防切字垂直边界与损坏排版表，支持按需勾选一键兼容修复（兼容 VF `gvar`/`HVAR`）。 |
 | **双字库对比** | 实时样文上下对照与红/蓝双色叠影对比（支持双指缩放）、核心规格与真实光学墨量对比、点击三格字符集计数卡弹窗全量搜索浏览（真身渲染），以及交互式 SFNT 表差异（支持展开共有表与点击表名查看中文用途释义）。 |
 | **多步串联** | 自由编排多步字体修改流程（如减细 + 缺字补全 + 上下标重建 + 无损瘦身），支持保存自定义配方与一键批处理。 |
+| **格式互转** | 纯 Kotlin 本地离线全双向互转：静态 `OTF (CFF1) ↔ TTF`、可变 `CFF2 OTF ↔ TTF VF`、`WOFF / WOFF2 ↔ TTF / OTF`（支持假 `.ttf`/`.otf` 精准识别），以及 `.ttc` / `.otc` 字库集合子字体提取与多字库打包。 |
 
 ---
 
 ## 📋 环境要求
 
 - **系统版本**：Android 10+（API 29 及以上，实测兼容至 Android 17 / ColorOS 17）
-- **免 Root 工具模式**：无需 Root 或 Hook 框架，装包即可使用字体库、16 项离线字体修改与字体测试
+- **免 Root 工具模式**：无需 Root 或 Hook 框架，装包即可使用字体库、17 项离线字体修改与字体测试
 - **完整换字模式**：
   - **Root 权限**：Magisk / KernelSU / APatch（用于同步公共配置、读写公共字库与读取作用域）
   - **Hook 框架**：LSPosed（1.9.2+ / 2.x）

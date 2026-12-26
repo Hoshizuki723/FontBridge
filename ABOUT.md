@@ -8,7 +8,7 @@
 2. **一刀切带来的副作用**：某些系统级场景（例如相机水印、相册编辑）需要保留原厂字体以维持构图与排版，而另一些应用换字后又会出现字号偏大、静态字体被系统强行伪加粗糊成一团、或等宽/斜体/图标字体被误伤的问题；还有部分软件的内置网页、公众号或小程序会绕过安卓原生渲染层。
 3. **调字与改字工具链割裂**：想验一验可变字体 100–900 各档字重有没有断层、对比两套字库的墨量与字集差异、查一下 `hhea` / `OS/2` 度量参数，或者想把两套中英字库脱钩合并、补齐生僻缺字、给黑体改圆或重建整套上下标，往往得在手机端装好几个功能残缺的软件，或者切回电脑跑 Python 脚本。
 
-**FontFlow** 的诞生就是为了把这三件事收拢到同一个克制、轻量、高完成度的单 APK 应用里——无需额外刷入 KernelSU / Zygisk 附加模块，既能在完整模式下充当安静稳定的底层字流接管模块，也能在免 Root 工具模式下随时化身口袋里的字体测试与 16 项离线字体修改工具。
+**FontFlow** 的诞生就是为了把这三件事收拢到同一个克制、轻量、高完成度的单 APK 应用里——无需额外刷入 KernelSU / Zygisk 附加模块，既能在完整模式下充当安静稳定的底层字流接管模块，也能在免 Root 工具模式下随时化身口袋里的字体测试与 17 项离线字体修改工具。
 
 ---
 
@@ -19,7 +19,7 @@
 - **尊重排版层次与字重语义**
   换字不是粗暴地把全屏刷成同一个字重。FontFlow 拦截所有主流 `Typeface` / `Paint` 构建入口并提取原始请求的 `1–1000` 字重与斜体属性，让标题、正文、副标题维持原有层次；通过五层槽位路由与 OpenType 特性透传，兼顾中文、英数、生僻增补、代码等宽与真斜体排版节奏。
 - **轻量克制，按需强力**
-  整套 OpenType / TrueType、可变字体（`gvar` / `avar` / `HVAR`）、CFF1/CFF2 与 WOFF/WOFF2 编解码及多核并行几何修改引擎均由纯 Kotlin 从零手写；针对 Flutter / XWeb / 小程序 / 内置网页，提供 16 KB 页对齐的轻量 Native 重定向（原子 GOT 写槽位）与同源网页字体注入，并做成单应用默认关闭、按需开启的可选开关。在集成全部 16 大离线工具的前提下，APK 依然控制在约 6 MB。
+  整套 OpenType / TrueType、可变字体（`gvar` / `avar` / `HVAR`）、CFF1/CFF2 与 WOFF/WOFF2 编解码及多核并行几何修改引擎均由纯 Kotlin 从零手写；针对 Flutter / XWeb / 小程序 / 内置网页，提供 16 KB 页对齐的轻量 Native 重定向（原子 GOT 写槽位）与同源网页字体注入，并做成单应用默认关闭、按需开启的可选开关。在集成全部 17 大离线工具的前提下，APK 依然控制在约 5.8 MB。
 - **审美克制，细节可控**
   从默认干净的 Material 风格、精调深色/AMOLED 灰阶的 Miuix 卡片与 Android 13+ AGSL 液态玻璃，到严格适配 80%–110% 界面缩放防截断、顶边框切口紧凑输入框、8 套自适应矢量图标与「隐藏桌面图标」，尽量把选择权交还给用户，而不是把花哨特效强加在默认状态里。
 
@@ -43,7 +43,7 @@ io.github.fontflow
 │   ├── Cff2VariableConverter.kt   # 纯 Kotlin 离线可变 OTF (CFF2) ↔ TTF VF 双向互转（blend/ItemVariationStore/HVAR）
 │   ├── WoffDecoder.kt             # 纯 Kotlin 离线 WOFF 1.0 (zlib) / WOFF 2.0 (Brotli) 解码与磁盘预览缓存
 │   ├── WoffEncoder.kt             # 纯 Kotlin 离线 TTF / OTF → WOFF 1.0 / WOFF 2.0 编码压缩器
-│   ├── FontStudioEngine.kt        # 16 大离线字体修改并行引擎（智能笔宽/经典等距、VF 合成/直拼、改圆、合并、补字、修正、瘦身、对比与串联）
+│   ├── FontStudioEngine.kt        # 17 大离线字体修改并行引擎（智能笔宽/经典等距、VF 拆分/轴调整/合成/直拼、改圆、合并、补字、修正、瘦身、体检修复、对比与串联）
 │   ├── FontPosterGenerator.kt     # 深空暗色 / 素纸亮色高清字体样张海报渲染与相册导出器
 │   ├── ScToTcFallbackTable.kt     # 简繁异体字映射辅助表
 │   ├── SystemFontDetector.kt      # 基于 TextRunShaper 的当前系统主字库实时探测
@@ -57,7 +57,8 @@ io.github.fontflow
 │   └── GitHubService.kt           # 静默检查 GitHub Releases 更新（三通道兜底、可信域名限跳）与开发者名片缓存
 └── ui/
     ├── MainActivity.kt            # 双模式主框架、LSPosed 风格主页自检卡、防挤压应用列表、五槽规则底栏、字体库与设置
-    ├── FontStudioScreen.kt        # 16 大离线字体修改工具中心、置顶实时预览、双指缩放弹窗与双字库可视化对比
+    ├── FontStudioScreen.kt        # 17 大离线字体修改工具中心、置顶实时预览、双指缩放弹窗与双字库可视化对比
+    ├── FontStudioV265Panels.kt    # SFNT 表体积占比分析、体检修复与 VF 轴范围调整专属面板
     ├── FontTesterScreen.kt        # 原创内置字体测试（全量极限验收、92 语种清单、交互字重仪、九级贴脸对比与收藏样文）
     ├── FontDetailSheet.kt         # OpenType 信息面板、等宽度量格、查字/码位定位、反向迁移、海报生成与多格式导出
     ├── GlyphGridInspectorDialog.kt # 全库字形网格浏览器（超宽 PUA 自适应、单字检视与跨库批量移植）
@@ -69,3 +70,4 @@ io.github.fontflow
     ├── liquid/                    # Android 13+ Kyant0 Backdrop AGSL 液态玻璃底栏与阻尼拖拽动效
     └── theme/
         └── FontFlowTheme.kt       # MaterialKolor 2021/2025 动态色彩引擎与 Miuix 深浅/AMOLED 表面层级
+```
